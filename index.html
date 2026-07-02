@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tati Candle — Hand-Sculpted Wax Flowers · Amman</title>
+<meta name="description" content="Hand-poured wax flower bouquets, flower boxes, and sculpted candles made in Amman, Jordan. Bouquets that never wilt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF7F1; --cream-2:#F4ECE3; --blush:#F2E3DE; --sand:#E5D8CB;
+    --ink:#3B2E2C; --ink-soft:#7A6660;
+    --rose:#B76E79; --rose-deep:#8E4A57; --berry:#5E2F3C;
+    --gold:#B08D57; --gold-soft:#CBAE7E;
+    --font-display:"Fraunces", Georgia, serif;
+    --font-body:"Instrument Sans", system-ui, sans-serif;
+    --step-hero:clamp(2.7rem,1.2rem + 6vw,5.6rem);
+    --step-h2:clamp(1.9rem,1.2rem + 3vw,3.3rem);
+    --step-lead:clamp(1.05rem,1rem + 0.4vw,1.3rem);
+    --wrap:1240px; --gut:clamp(1.25rem,5vw,5rem);
+    --r-soft:22px; --r-sig:42px 42px 42px 10px;
+    --shadow:0 24px 50px -28px rgba(94,47,60,.28);
+  }
+  html[lang="ar"]{
+    --font-display:"IBM Plex Sans Arabic", sans-serif;
+    --font-body:"IBM Plex Sans Arabic", sans-serif;
+  }
+  html[lang="ar"] body{letter-spacing:0}
+  html[lang="ar"] .hero h1{line-height:1.25}
+  html[lang="ar"] em{font-style:normal}
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:var(--font-body);font-size:1rem;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  button{font-family:inherit}
+  ::selection{background:var(--rose);color:var(--cream)}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding-inline:var(--gut)}
+
+  .eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--rose-deep);display:inline-flex;align-items:center;gap:.7rem}
+  html[lang="ar"] .eyebrow{letter-spacing:.04em}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);display:inline-block}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;font-weight:600;font-size:.95rem;padding:.95em 1.7em;border-radius:100px;border:1px solid var(--berry);transition:background .25s,color .25s,transform .25s,border-color .25s,box-shadow .25s;cursor:pointer;line-height:1.2}
+  .btn--solid{background:var(--berry);color:var(--cream)}
+  .btn--solid:hover{background:var(--rose-deep);border-color:var(--rose-deep);transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(94,47,60,.5)}
+  .btn--ghost{background:transparent;color:var(--ink);border-color:var(--sand)}
+  .btn--ghost:hover{border-color:var(--rose-deep);color:var(--rose-deep);transform:translateY(-2px)}
+  .btn--gold{background:var(--gold);border-color:var(--gold);color:#fff}
+  .btn--gold:hover{background:var(--gold-soft);border-color:var(--gold-soft);transform:translateY(-2px)}
+  .btn .arrow{transition:transform .25s}
+  .btn:hover .arrow{transform:translateX(4px)}
+  [dir="rtl"] .arrow{display:inline-block;transform:scaleX(-1)}
+  [dir="rtl"] .btn:hover .arrow{transform:scaleX(-1) translateX(4px)}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--cream) 84%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+  header.nav.scrolled{border-color:var(--sand)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:76px;gap:1rem}
+  .brand{display:flex;align-items:center;gap:.65rem;font-family:var(--font-display);font-weight:600;font-size:1.3rem;letter-spacing:.02em;white-space:nowrap}
+  .brand .logo-img{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--cream),0 0 0 3.5px var(--gold-soft)}
+  .brand .sub{font-size:.78rem;color:var(--rose-deep);font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+  html[lang="ar"] .brand .sub{letter-spacing:0}
+  .nav-links{display:flex;align-items:center;gap:1.9rem}
+  .nav-links>a{font-size:.9rem;color:var(--ink-soft);font-weight:500;position:relative;white-space:nowrap}
+  .nav-links>a:not(.btn)::after{content:"";position:absolute;inset-inline-start:0;bottom:-5px;width:0;height:1.5px;background:var(--gold);transition:width .25s}
+  .nav-links>a:not(.btn):hover{color:var(--ink)}
+  .nav-links>a:not(.btn):hover::after{width:100%}
+  .nav-actions{display:flex;align-items:center;gap:.8rem}
+  .lang-toggle{background:none;border:1px solid var(--sand);border-radius:100px;padding:.5em 1em;font-size:.82rem;font-weight:600;color:var(--ink);cursor:pointer;transition:border-color .2s,color .2s;white-space:nowrap}
+  .lang-toggle:hover{border-color:var(--rose);color:var(--rose-deep)}
+  .cart-btn{position:relative;background:none;border:1px solid var(--sand);border-radius:100px;width:42px;height:42px;display:grid;place-items:center;cursor:pointer;transition:border-color .2s;font-size:1.05rem}
+  .cart-btn:hover{border-color:var(--rose)}
+  .cart-count{position:absolute;top:-6px;inset-inline-end:-6px;background:var(--rose-deep);color:#fff;font-size:.68rem;font-weight:700;min-width:19px;height:19px;border-radius:100px;display:grid;place-items:center;padding-inline:4px;transform:scale(0);transition:transform .25s}
+  .cart-count.show{transform:scale(1)}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;font-size:1.6rem;color:var(--ink);line-height:1}
+
+  /* HERO */
+  .hero{position:relative;padding:clamp(2.8rem,5vw,5.5rem) 0 0;overflow:hidden}
+  .hero::before{content:"";position:absolute;top:-20%;inset-inline-start:-10%;width:60%;height:120%;background:radial-gradient(closest-side,rgba(183,110,121,.16),transparent 70%);animation:breathe 8s ease-in-out infinite;pointer-events:none}
+  .hero::after{content:"";position:absolute;bottom:-30%;inset-inline-end:-12%;width:48%;height:110%;background:radial-gradient(closest-side,rgba(176,141,87,.14),transparent 70%);animation:breathe 10s ease-in-out infinite reverse;pointer-events:none}
+  @keyframes breathe{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(2rem,6vw,5.5rem);align-items:center;position:relative;padding-bottom:clamp(3.4rem,6vw,5.5rem)}
+  .hero h1{font-family:var(--font-display);font-weight:500;font-size:var(--step-hero);line-height:1;letter-spacing:-.02em;margin:1.4rem 0 0}
+  .hero h1 em{font-style:italic;font-weight:300;color:var(--rose-deep);position:relative;white-space:nowrap}
+  .hero h1 em::after{content:"";position:absolute;inset-inline:2%;bottom:.02em;height:.14em;background:radial-gradient(closest-side,rgba(176,141,87,.5),rgba(176,141,87,.12));border-radius:100px;z-index:-1}
+  .hero .lead{font-size:var(--step-lead);color:var(--ink-soft);max-width:38ch;margin-top:1.5rem}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.2rem}
+  .hero-marks{display:flex;gap:2.2rem;margin-top:2.8rem;padding-top:1.6rem;border-top:1px solid var(--sand);flex-wrap:wrap}
+  .hero-marks .m .t{font-family:var(--font-display);font-size:1.05rem;font-weight:500}
+  .hero-marks .m .s{font-size:.78rem;color:var(--ink-soft);margin-top:.2rem}
+
+  /* layered media composition */
+  .hero-stack{position:relative;padding-inline-start:clamp(1.5rem,4vw,3.2rem);padding-bottom:clamp(1.8rem,3vw,2.6rem)}
+  .hm-main{position:relative;aspect-ratio:3/3.9;border-radius:999px 999px 30px 30px;overflow:hidden;background:var(--blush);box-shadow:0 40px 80px -40px rgba(94,47,60,.45)}
+  .hm-main img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+  .hero-stack:hover .hm-main img{transform:scale(1.04)}
+  .hm-main::after{content:"";position:absolute;inset:12px;border:1px solid rgba(251,247,241,.65);border-radius:999px 999px 22px 22px;pointer-events:none}
+  .hm-side{position:absolute;bottom:0;inset-inline-start:0;width:44%;aspect-ratio:4/5;border-radius:26px;overflow:hidden;border:6px solid var(--cream);box-shadow:0 26px 50px -24px rgba(94,47,60,.5);transform:rotate(-3deg)}
+  [dir="rtl"] .hm-side{transform:rotate(3deg)}
+  .hm-side img{width:100%;height:100%;object-fit:cover}
+  .hm-badge{position:absolute;top:-14px;inset-inline-end:-10px;width:118px;height:118px;border-radius:50%;background:color-mix(in srgb,var(--cream) 90%,transparent);backdrop-filter:blur(6px);box-shadow:0 16px 36px -16px rgba(94,47,60,.4);display:grid;place-items:center;z-index:2}
+  .hm-badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 26s linear infinite}
+  .hm-badge svg text{font-family:var(--font-body);font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;fill:var(--rose-deep)}
+  .hm-badge .core{width:44px;height:44px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px var(--gold-soft)}
+  .hm-badge .core img{width:100%;height:100%;object-fit:cover}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hm-tag{position:absolute;bottom:clamp(.4rem,1.5vw,1rem);inset-inline-end:0;background:color-mix(in srgb,var(--cream) 90%,transparent);backdrop-filter:blur(6px);border-radius:100px;padding:.55em 1.2em;font-size:.78rem;font-weight:600;color:var(--berry);box-shadow:0 10px 24px -14px rgba(94,47,60,.4)}
+
+  /* ribbon ticker */
+  .ticker{border-block:1px solid var(--sand);padding:.95rem 0;overflow:hidden;position:relative;background:color-mix(in srgb,var(--cream-2) 65%,transparent)}
+  .ticker-track{display:flex;gap:3rem;white-space:nowrap;width:max-content;animation:ticker 30s linear infinite}
+  .ticker span{display:inline-flex;align-items:center;gap:3rem;font-family:var(--font-display);font-size:.95rem;font-weight:500;color:var(--rose-deep);letter-spacing:.04em}
+  html[lang="ar"] .ticker span{letter-spacing:0}
+  .ticker .fl{color:var(--gold);font-size:.8rem}
+  @keyframes ticker{to{transform:translateX(-50%)}}
+  [dir="rtl"] .ticker-track{animation-direction:reverse}
+
+  section{padding-block:clamp(3.2rem,7vw,6rem)}
+  .sec-head{max-width:62ch}
+  .sec-head h2{font-family:var(--font-display);font-weight:500;font-size:var(--step-h2);line-height:1.08;letter-spacing:-.015em;margin-top:1rem}
+  .sec-head h2 em{font-style:italic;font-weight:300;color:var(--rose-deep)}
+  .sec-head p{color:var(--ink-soft);font-size:var(--step-lead);margin-top:1rem;max-width:52ch}
+
+  /* OCCASIONS */
+  .occ{background:var(--cream-2)}
+  .occ-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.6rem}
+  .occ-card{position:relative;border-radius:var(--r-sig);overflow:hidden;aspect-ratio:4/5;cursor:pointer;box-shadow:var(--shadow)}
+  .occ-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .occ-card:hover img{transform:scale(1.05)}
+  .occ-card .veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(59,30,38,.72) 0%,rgba(59,30,38,.12) 45%,transparent 70%)}
+  .occ-card .txt{position:absolute;inset-inline:0;bottom:0;padding:1.5rem;color:var(--cream)}
+  .occ-card .txt h3{font-family:var(--font-display);font-weight:500;font-size:1.4rem;letter-spacing:-.01em}
+  .occ-card .txt p{font-size:.86rem;opacity:.85;margin-top:.3rem;max-width:30ch}
+  .occ-card .txt .go{display:inline-flex;align-items:center;gap:.4em;margin-top:.8rem;font-size:.8rem;font-weight:600;color:var(--gold-soft)}
+
+  /* COLLECTION */
+  .filters{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:2.2rem}
+  .filter{background:none;border:1px solid var(--sand);color:var(--ink-soft);border-radius:100px;padding:.55em 1.2em;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s}
+  .filter:hover{border-color:var(--rose)}
+  .filter.active{background:var(--berry);border-color:var(--berry);color:var(--cream)}
+  .shop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-top:2rem}
+  .card{background:#fff;border:1px solid color-mix(in srgb,var(--sand) 55%,transparent);border-radius:var(--r-soft);overflow:hidden;transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .card-img{aspect-ratio:4/5;overflow:hidden;background:var(--blush);position:relative}
+  .card-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+  .card:hover .card-img img{transform:scale(1.06)}
+  .card-badge{position:absolute;top:12px;inset-inline-start:12px;background:color-mix(in srgb,var(--cream) 90%,transparent);backdrop-filter:blur(4px);border-radius:100px;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rose-deep);padding:.4em .9em}
+  html[lang="ar"] .card-badge{letter-spacing:0}
+  .card-body{padding:1.1rem 1.2rem 1.25rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+  .card-body h3{font-family:var(--font-display);font-weight:500;font-size:1.12rem;letter-spacing:-.01em}
+  .card-body .desc{font-size:.85rem;color:var(--ink-soft);flex:1}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:.7rem;gap:.6rem}
+  .price{font-family:var(--font-display);font-weight:600;font-size:1.05rem;color:var(--berry)}
+  .price .from{font-family:var(--font-body);font-weight:500;font-size:.72rem;color:var(--ink-soft)}
+  .add-btn{background:var(--cream-2);border:1px solid var(--sand);color:var(--berry);border-radius:100px;padding:.5em 1.1em;font-size:.8rem;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap}
+  .add-btn:hover{background:var(--berry);border-color:var(--berry);color:var(--cream)}
+
+  /* CUSTOM / BULK */
+  .custom{background:var(--berry);color:var(--cream);position:relative;overflow:hidden}
+  .custom::after{content:"";position:absolute;top:-30%;inset-inline-end:-10%;width:50%;height:160%;background:radial-gradient(closest-side,rgba(203,174,126,.18),transparent 70%);animation:breathe 9s ease-in-out infinite;pointer-events:none}
+  .custom .eyebrow{color:var(--gold-soft)}
+  .custom .eyebrow::before{background:var(--gold-soft)}
+  .custom-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center;position:relative}
+  .custom h2{font-family:var(--font-display);font-weight:500;font-size:var(--step-h2);line-height:1.1;letter-spacing:-.015em;margin-top:1rem}
+  .custom h2 em{font-style:italic;font-weight:300;color:var(--gold-soft)}
+  .custom p.big{color:color-mix(in srgb,var(--cream) 82%,transparent);font-size:var(--step-lead);margin-top:1.1rem;max-width:46ch}
+  .custom ul{list-style:none;margin-top:1.8rem}
+  .custom li{padding:1rem 0;border-top:1px solid rgba(251,247,241,.16);display:flex;gap:1rem;align-items:baseline;font-size:.95rem}
+  .custom li:last-child{border-bottom:1px solid rgba(251,247,241,.16)}
+  .custom li .k{font-family:var(--font-display);color:var(--gold-soft);font-weight:500;min-width:2rem}
+  .custom .btn{margin-top:2rem}
+  .custom-media{aspect-ratio:4/5;border-radius:var(--r-sig);overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+  .custom-media img{width:100%;height:100%;object-fit:cover}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+  .about-media{aspect-ratio:1/1;border-radius:var(--r-sig);overflow:hidden;box-shadow:var(--shadow)}
+  .about-media img{width:100%;height:100%;object-fit:cover}
+  .about-body .big{font-family:var(--font-display);font-weight:400;font-style:italic;font-size:clamp(1.4rem,1rem + 1.8vw,2.2rem);line-height:1.35;letter-spacing:-.01em;margin-top:1.1rem}
+  html[lang="ar"] .about-body .big{font-style:normal;font-weight:500;line-height:1.6}
+  .about-body .big span{color:var(--rose-deep)}
+  .about-body p{color:var(--ink-soft);margin-top:1.2rem;max-width:52ch}
+
+  /* CONTACT */
+  .contact{background:var(--cream-2)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);margin-top:2.4rem;align-items:start}
+  .info dt{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rose-deep);font-weight:700;margin-top:1.6rem}
+  html[lang="ar"] .info dt{letter-spacing:0}
+  .info dt:first-child{margin-top:0}
+  .info dd{font-size:1.05rem;margin-top:.35rem}
+  .info dd a:hover{color:var(--rose-deep)}
+  .contact-card{background:#fff;border-radius:var(--r-sig);padding:clamp(1.6rem,3vw,2.6rem);box-shadow:var(--shadow)}
+  .contact-card h3{font-family:var(--font-display);font-weight:500;font-size:1.5rem}
+  .contact-card p{color:var(--ink-soft);font-size:.95rem;margin:.6rem 0 1.4rem}
+  .contact-card .btn{width:100%}
+  .contact-card .or{text-align:center;font-size:.8rem;color:var(--ink-soft);margin:.9rem 0}
+
+  /* FOOTER */
+  footer{background:var(--berry);color:var(--cream);padding:clamp(2.5rem,5vw,4rem) 0 1.8rem}
+  .foot-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2rem;padding-bottom:2.2rem;border-bottom:1px solid rgba(251,247,241,.16)}
+  .foot-brand p{color:rgba(251,247,241,.65);max-width:34ch;margin-top:.9rem;font-size:.9rem}
+  .foot-cols{display:flex;gap:clamp(2rem,5vw,4rem);flex-wrap:wrap}
+  .foot-cols h4{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:.9rem}
+  html[lang="ar"] .foot-cols h4{letter-spacing:0}
+  .foot-cols a{display:block;color:rgba(251,247,241,.75);font-size:.9rem;padding:.28rem 0;transition:color .2s}
+  .foot-cols a:hover{color:var(--cream)}
+  .foot-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:1.6rem;color:rgba(251,247,241,.5);font-size:.8rem}
+
+  /* CART DRAWER */
+  .drawer-veil{position:fixed;inset:0;z-index:90;background:rgba(59,46,44,.45);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s}
+  .drawer-veil.open{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;z-index:95;width:min(420px,92vw);background:var(--cream);box-shadow:-20px 0 60px rgba(0,0,0,.2);transform:translateX(110%);transition:transform .38s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+  [dir="rtl"] .drawer{transform:translateX(-110%)}
+  .drawer.open{transform:translateX(0)!important}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:1.3rem 1.5rem;border-bottom:1px solid var(--sand)}
+  .drawer-head h3{font-family:var(--font-display);font-weight:500;font-size:1.3rem}
+  .drawer-close{background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--ink-soft);line-height:1}
+  .drawer-close:hover{color:var(--ink)}
+  .drawer-items{flex:1;overflow:auto;padding:1.2rem 1.5rem}
+  .drawer-empty{text-align:center;color:var(--ink-soft);padding:3rem 1rem;font-size:.95rem}
+  .ditem{display:flex;gap:.9rem;padding:.9rem 0;border-bottom:1px solid color-mix(in srgb,var(--sand) 60%,transparent)}
+  .ditem img{width:64px;height:78px;object-fit:cover;border-radius:12px}
+  .ditem .di-body{flex:1;min-width:0}
+  .ditem .di-name{font-family:var(--font-display);font-weight:500;font-size:.98rem}
+  .ditem .di-price{font-size:.85rem;color:var(--rose-deep);font-weight:600;margin-top:.15rem}
+  .qty{display:inline-flex;align-items:center;gap:.7rem;margin-top:.5rem;border:1px solid var(--sand);border-radius:100px;padding:.15em .6em}
+  .qty button{background:none;border:none;cursor:pointer;font-size:1rem;color:var(--berry);font-weight:700;padding:.1em .3em}
+  .qty span{font-size:.88rem;font-weight:600;min-width:1.2em;text-align:center}
+  .di-remove{background:none;border:none;color:var(--ink-soft);cursor:pointer;font-size:.75rem;text-decoration:underline;text-underline-offset:3px;margin-top:.45rem;display:block}
+  .di-remove:hover{color:var(--rose-deep)}
+  .drawer-foot{padding:1.2rem 1.5rem 1.5rem;border-top:1px solid var(--sand);background:var(--cream-2)}
+  .total-row{display:flex;justify-content:space-between;font-weight:700;margin-bottom:1rem}
+  .total-row .tv{font-family:var(--font-display);font-size:1.2rem;color:var(--berry)}
+  .drawer-foot .btn{width:100%}
+  .drawer-note{font-size:.75rem;color:var(--ink-soft);text-align:center;margin-top:.7rem}
+
+  /* TOAST */
+  .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);z-index:120;background:var(--berry);color:var(--cream);border-radius:100px;padding:.8em 1.6em;font-size:.9rem;font-weight:600;box-shadow:0 14px 40px rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+  .toast.show{transform:translate(-50%,0)}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  .wa-float{position:fixed;bottom:22px;inset-inline-end:22px;z-index:80;width:54px;height:54px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.55);transition:transform .25s}
+  .wa-float:hover{transform:translateY(-3px) scale(1.05)}
+  .wa-float svg{width:28px;height:28px}
+
+  @media(max-width:1000px){
+    .shop-grid{grid-template-columns:repeat(3,1fr)}
+  }
+  @media(max-width:880px){
+    .hero-grid,.custom-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+    .hero-stack{order:-1;max-width:520px;margin-inline:auto;width:100%}
+    .hm-badge{width:96px;height:96px;top:-8px}
+    .hm-badge .core{width:36px;height:36px}
+    .occ-grid{grid-template-columns:1fr;gap:1.2rem}
+    .occ-card{aspect-ratio:16/10}
+    .shop-grid{grid-template-columns:repeat(2,1fr);gap:1rem}
+    .custom-media{aspect-ratio:16/11}
+    .nav-links{position:fixed;inset-block-start:76px;inset-inline:0;background:var(--cream);flex-direction:column;align-items:flex-start;gap:0;padding:1rem var(--gut) 2rem;border-bottom:1px solid var(--sand);transform:translateY(-130%);transition:transform .35s;z-index:55}
+    .nav-links.open{transform:translateY(0)}
+    .nav-links>a{padding:.9rem 0;font-size:1.1rem;width:100%;border-bottom:1px solid var(--sand)}
+    .nav-toggle{display:block}
+  }
+  @media(max-width:520px){
+    .shop-grid{grid-template-columns:1fr}
+    .brand .sub{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">
+      <img class="logo-img" src="images/logo.jpg" alt="Tati Candle logo">
+      <span>Tati Candle</span>
+      <span class="sub" data-i18n="brand.sub">Amman</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#collection" data-i18n="nav.collection">Collection</a>
+      <a href="#occasions" data-i18n="nav.occasions">Occasions</a>
+      <a href="#custom" data-i18n="nav.custom">Custom orders</a>
+      <a href="#about" data-i18n="nav.about">Our story</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-toggle" id="langToggle"><span id="langLabel">العربية</span></button>
+      <button class="cart-btn" id="cartBtn" aria-label="Cart">✿<span class="cart-count" id="cartCount">0</span></button>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">≡</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow" data-i18n="hero.eyebrow">Hand-poured in Amman</span>
+        <h1 data-i18n="hero.title">Bouquets that<br><em>never wilt</em>.</h1>
+        <p class="lead" data-i18n="hero.lead">Every rose, tulip, and peony is sculpted from wax by hand — arranged into bouquets, flower boxes, and candles made to be gifted, kept, and loved.</p>
+        <div class="hero-cta">
+          <a href="#collection" class="btn btn--solid" data-i18n="hero.cta1">Shop the collection <span class="arrow">→</span></a>
+          <a href="#custom" class="btn btn--ghost" data-i18n="hero.cta2">Custom &amp; event orders</a>
+        </div>
+        <div class="hero-marks">
+          <div class="m"><div class="t" data-i18n="marks.t1">100% handmade</div><div class="s" data-i18n="marks.s1">sculpted flower by flower</div></div>
+          <div class="m"><div class="t" data-i18n="marks.t2">Made to order</div><div class="s" data-i18n="marks.s2">fresh for every occasion</div></div>
+          <div class="m"><div class="t" data-i18n="marks.t3">Gift-ready</div><div class="s" data-i18n="marks.s3">wrapped &amp; boxed with care</div></div>
+        </div>
+      </div>
+      <div class="hero-stack reveal">
+        <div class="hm-main">
+          <img src="images/WhatsApp Image 2026-07-02 at 4.50.02 PM (2).jpeg" alt="Hand-sculpted red wax rose bouquet by Tati Candle">
+        </div>
+        <div class="hm-side">
+          <img src="images/WhatsApp Image 2026-07-02 at 4.50.01 PM.jpeg" alt="Pink and cream wax flower box by Tati Candle">
+        </div>
+        <div class="hm-badge" aria-hidden="true">
+          <svg viewBox="0 0 118 118">
+            <defs><path id="badgeCirc" d="M59,59 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+            <text><textPath href="#badgeCirc">Tati Candles · Handmade · Amman ·</textPath></text>
+          </svg>
+          <span class="core"><img src="images/logo.jpg" alt=""></span>
+        </div>
+        <span class="hm-tag" data-i18n="hero.tag">Velvet Rose Bouquet · handmade wax</span>
+      </div>
+    </div>
+    <div class="ticker" dir="ltr" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+  </section>
+
+  <!-- OCCASIONS -->
+  <section class="occ" id="occasions">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow reveal" data-i18n="occ.eyebrow">Shop by occasion</span>
+        <h2 class="reveal" data-i18n="occ.title">For the moments <em>worth keeping</em>.</h2>
+        <p class="reveal" data-i18n="occ.sub">A gift of flowers that stays beautiful long after the day itself — for weddings, holy seasons, and everyone you love.</p>
+      </div>
+      <div class="occ-grid">
+        <a class="occ-card reveal" href="#collection" data-filter="occasions">
+          <img src="images/WhatsApp Image 2026-07-02 at 4.50.42 PM (4).jpeg" alt="Handmade wedding favors with tulle and gold trim">
+          <div class="veil"></div>
+          <div class="txt"><h3 data-i18n="occ.c1t">Weddings &amp; Events</h3><p data-i18n="occ.c1p">Keepsake favors and centerpieces, made in any quantity.</p><span class="go" data-i18n="occ.go">Explore <span class="arrow">→</span></span></div>
+        </a>
+        <a class="occ-card reveal" href="#collection" data-filter="occasions">
+          <img src="images/WhatsApp Image 2026-07-02 at 4.50.02 PM (6).jpeg" alt="Ramadan crescent candle with fuchsia flowers and gold calligraphy">
+          <div class="veil"></div>
+          <div class="txt"><h3 data-i18n="occ.c2t">Ramadan &amp; Eid</h3><p data-i18n="occ.c2p">Crescent candles with gold calligraphy, pearls, and dried blooms.</p><span class="go" data-i18n="occ.go">Explore <span class="arrow">→</span></span></div>
+        </a>
+        <a class="occ-card reveal" href="#collection" data-filter="bouquets">
+          <img src="images/WhatsApp Image 2026-07-02 at 4.50.01 PM.jpeg" alt="Pink and cream wax flower box arrangement">
+          <div class="veil"></div>
+          <div class="txt"><h3 data-i18n="occ.c3t">Gifts &amp; Home</h3><p data-i18n="occ.c3p">Bouquets and flower boxes for birthdays, thank-yous, and just-because.</p><span class="go" data-i18n="occ.go">Explore <span class="arrow">→</span></span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTION -->
+  <section id="collection">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow reveal" data-i18n="col.eyebrow">The collection</span>
+        <h2 class="reveal" data-i18n="col.title">Sculpted by hand, <em>flower by flower</em>.</h2>
+        <p class="reveal" data-i18n="col.sub">Choose a piece, add it to your order, and we'll confirm everything with you on WhatsApp — colors and arrangements can always be customized.</p>
+      </div>
+      <div class="filters" id="filters"></div>
+      <div class="shop-grid" id="shopGrid"></div>
+    </div>
+  </section>
+
+  <!-- CUSTOM / BULK -->
+  <section class="custom" id="custom">
+    <div class="wrap custom-grid">
+      <div>
+        <span class="eyebrow reveal" data-i18n="cus.eyebrow">Custom &amp; bulk orders</span>
+        <h2 class="reveal" data-i18n="cus.title">Your occasion, <em>your colors</em>.</h2>
+        <p class="big reveal" data-i18n="cus.p">We make favors and arrangements to match your theme — from a single signature bouquet to hundreds of pieces for a wedding. Tell us the occasion, the colors, and the date.</p>
+        <ul>
+          <li class="reveal"><span class="k">01</span><span data-i18n="cus.l1">Wedding &amp; engagement favors, made in any quantity</span></li>
+          <li class="reveal"><span class="k">02</span><span data-i18n="cus.l2">Custom colors matched to your theme or invitation</span></li>
+          <li class="reveal"><span class="k">03</span><span data-i18n="cus.l3">Personalized touches — calligraphy, tulle, gold leaf</span></li>
+          <li class="reveal"><span class="k">04</span><span data-i18n="cus.l4">Order early: handmade pieces need time to be perfect</span></li>
+        </ul>
+        <a class="btn btn--gold" id="customWa" href="#" target="_blank" rel="noopener" data-i18n="cus.cta">Plan my order on WhatsApp <span class="arrow">→</span></a>
+      </div>
+      <div class="custom-media reveal">
+        <img src="images/WhatsApp Image 2026-07-02 at 4.50.42 PM.jpeg" alt="Dozens of handmade keepsake favors prepared for an event">
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="about-media reveal">
+        <img src="images/WhatsApp Image 2026-07-02 at 4.50.02 PM (10).jpeg" alt="Close-up of hand-sculpted wax roses in cream and dusty rose">
+      </div>
+      <div class="about-body">
+        <span class="eyebrow reveal" data-i18n="ab.eyebrow">Our story</span>
+        <p class="big reveal" data-i18n="ab.big">Tati Candle began with one idea: a bouquet should <span>outlast the occasion</span> it celebrates.</p>
+        <p class="reveal" data-i18n="ab.p1">Every piece is poured, sculpted, and arranged by hand in Amman. Each petal is shaped individually, then gathered with dried baby's breath and wrapped like a bouquet from a flower shop — except this one never needs water.</p>
+        <p class="reveal" data-i18n="ab.p2">Follow the work in progress on Instagram, and message us any photo or color palette — chances are, we can sculpt it in wax.</p>
+        <a class="btn btn--ghost reveal" id="igLink" href="#" target="_blank" rel="noopener" style="margin-top:1.6rem" data-i18n="ab.cta">Follow @tati_candles</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow reveal" data-i18n="con.eyebrow">Contact</span>
+        <h2 class="reveal" data-i18n="con.title">Let's make something <em>beautiful</em>.</h2>
+      </div>
+      <div class="contact-grid">
+        <dl class="info reveal">
+          <dt data-i18n="con.dt1">Based in</dt>
+          <dd data-i18n="con.dd1">Amman, Jordan — delivery available</dd>
+          <dt data-i18n="con.dt2">Instagram</dt>
+          <dd><a id="igLink2" href="#" target="_blank" rel="noopener">@tati_candles</a></dd>
+          <dt data-i18n="con.dt3">WhatsApp</dt>
+          <dd><a id="waLinkText" href="#" target="_blank" rel="noopener" data-i18n="con.dd3">Message us to order</a></dd>
+        </dl>
+        <div class="contact-card reveal">
+          <h3 data-i18n="con.cardT">Ready to order?</h3>
+          <p data-i18n="con.cardP">Add pieces to your order from the collection, or message us directly — we reply quickly and confirm colors, dates, and delivery.</p>
+          <a class="btn btn--solid" id="contactWa" href="#" target="_blank" rel="noopener" data-i18n="con.cardCta">Chat on WhatsApp <span class="arrow">→</span></a>
+          <div class="or" data-i18n="con.or">— or —</div>
+          <a class="btn btn--ghost" href="#collection" data-i18n="con.cardCta2">Browse the collection</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#top" class="brand" style="color:var(--cream)"><img class="logo-img" src="images/logo.jpg" alt="Tati Candle logo"><span>Tati Candle</span></a>
+        <p data-i18n="foot.about">Hand-sculpted wax flowers, bouquets, and candles — made with love in Amman, Jordan.</p>
+      </div>
+      <div class="foot-cols">
+        <div><h4 data-i18n="foot.shop">Shop</h4>
+          <a href="#collection" data-i18n="nav.collection">Collection</a>
+          <a href="#occasions" data-i18n="nav.occasions">Occasions</a>
+          <a href="#custom" data-i18n="nav.custom">Custom orders</a></div>
+        <div><h4 data-i18n="foot.follow">Follow</h4>
+          <a id="igLink3" href="#" target="_blank" rel="noopener">Instagram</a>
+          <a id="waLink3" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© <span id="yr"></span> Tati Candle</span>
+      <span data-i18n="foot.addr">Amman · Jordan</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="drawer-veil" id="drawerVeil"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <div class="drawer-head">
+    <h3 data-i18n="cart.title">Your order</h3>
+    <button class="drawer-close" id="drawerClose" aria-label="Close">×</button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="total-row"><span data-i18n="cart.total">Total</span><span class="tv" id="cartTotal">0 JOD</span></div>
+    <a class="btn btn--solid" id="checkoutWa" href="#" target="_blank" rel="noopener" data-i18n="cart.checkout">Complete order on WhatsApp <span class="arrow">→</span></a>
+    <p class="drawer-note" data-i18n="cart.note">We'll confirm availability, delivery, and payment with you in chat.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 7 2.9 9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.87-9.9 9.87zm8.42-18.29A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.94L.07 24l6.32-1.66a11.9 11.9 0 0 0 5.66 1.44h.01c6.54 0 11.88-5.33 11.88-11.89 0-3.18-1.24-6.16-3.47-8.4z"/></svg>
+</a>
+
+<script>
+/* ============================================================
+   TATI CANDLE — single-file bilingual storefront
+   EDIT HERE: phone number, Instagram, and prices in PRODUCTS.
+   ============================================================ */
+const CONFIG = {
+  WHATSAPP: "962790916382",          // WhatsApp number, international format, digits only
+  INSTAGRAM: "tati_candles",
+  CURRENCY: { en: "JOD", ar: "د.أ" }
+};
+
+/* ---------- Translations ---------- */
+const T = {
+  en: {
+    "brand.sub":"Amman",
+    "nav.collection":"Collection","nav.occasions":"Occasions","nav.custom":"Custom orders","nav.about":"Our story","nav.contact":"Contact",
+    "hero.eyebrow":"Hand-poured in Amman",
+    "hero.title":"Bouquets that<br><em>never wilt</em>.",
+    "hero.lead":"Every rose, tulip, and peony is sculpted from wax by hand — arranged into bouquets, flower boxes, and candles made to be gifted, kept, and loved.",
+    "hero.cta1":'Shop the collection <span class="arrow">→</span>',
+    "hero.cta2":"Custom & event orders",
+    "hero.tag":"Velvet Rose Bouquet · handmade wax",
+    "marks.t1":"100% handmade","marks.s1":"sculpted flower by flower",
+    "marks.t2":"Made to order","marks.s2":"fresh for every occasion",
+    "marks.t3":"Gift-ready","marks.s3":"wrapped & boxed with care",
+    "occ.eyebrow":"Shop by occasion",
+    "occ.title":"For the moments <em>worth keeping</em>.",
+    "occ.sub":"A gift of flowers that stays beautiful long after the day itself — for weddings, holy seasons, and everyone you love.",
+    "occ.c1t":"Weddings & Events","occ.c1p":"Keepsake favors and centerpieces, made in any quantity.",
+    "occ.c2t":"Ramadan & Eid","occ.c2p":"Crescent candles with gold calligraphy, pearls, and dried blooms.",
+    "occ.c3t":"Gifts & Home","occ.c3p":"Bouquets and flower boxes for birthdays, thank-yous, and just-because.",
+    "occ.go":'Explore <span class="arrow">→</span>',
+    "col.eyebrow":"The collection",
+    "col.title":"Sculpted by hand, <em>flower by flower</em>.",
+    "col.sub":"Choose a piece, add it to your order, and we'll confirm everything with you on WhatsApp — colors and arrangements can always be customized.",
+    "col.all":"All","col.bouquets":"Bouquets","col.boxes":"Flower boxes","col.candles":"Candles","col.occasions":"Occasions & favors",
+    "col.add":"Add to order","col.from":"from",
+    "cus.eyebrow":"Custom & bulk orders",
+    "cus.title":"Your occasion, <em>your colors</em>.",
+    "cus.p":"We make favors and arrangements to match your theme — from a single signature bouquet to hundreds of pieces for a wedding. Tell us the occasion, the colors, and the date.",
+    "cus.l1":"Wedding & engagement favors, made in any quantity",
+    "cus.l2":"Custom colors matched to your theme or invitation",
+    "cus.l3":"Personalized touches — calligraphy, tulle, gold leaf",
+    "cus.l4":"Order early: handmade pieces need time to be perfect",
+    "cus.cta":'Plan my order on WhatsApp <span class="arrow">→</span>',
+    "ab.eyebrow":"Our story",
+    "ab.big":'Tati Candle began with one idea: a bouquet should <span>outlast the occasion</span> it celebrates.',
+    "ab.p1":"Every piece is poured, sculpted, and arranged by hand in Amman. Each petal is shaped individually, then gathered with dried baby's breath and wrapped like a bouquet from a flower shop — except this one never needs water.",
+    "ab.p2":"Follow the work in progress on Instagram, and message us any photo or color palette — chances are, we can sculpt it in wax.",
+    "ab.cta":"Follow @tati_candles",
+    "con.eyebrow":"Contact",
+    "con.title":"Let's make something <em>beautiful</em>.",
+    "con.dt1":"Based in","con.dd1":"Amman, Jordan — delivery available",
+    "con.dt2":"Instagram","con.dt3":"WhatsApp","con.dd3":"Message us to order",
+    "con.cardT":"Ready to order?",
+    "con.cardP":"Add pieces to your order from the collection, or message us directly — we reply quickly and confirm colors, dates, and delivery.",
+    "con.cardCta":'Chat on WhatsApp <span class="arrow">→</span>',
+    "con.or":"— or —","con.cardCta2":"Browse the collection",
+    "foot.about":"Hand-sculpted wax flowers, bouquets, and candles — made with love in Amman, Jordan.",
+    "foot.shop":"Shop","foot.follow":"Follow","foot.addr":"Amman · Jordan",
+    "cart.title":"Your order","cart.total":"Total",
+    "cart.checkout":'Complete order on WhatsApp <span class="arrow">→</span>',
+    "cart.note":"We'll confirm availability, delivery, and payment with you in chat.",
+    "cart.empty":"Your order is empty — add something beautiful from the collection.",
+    "cart.remove":"Remove","cart.added":"Added to your order ✿",
+    "wa.greet":"Hello Tati Candle! I'd like to order:",
+    "wa.total":"Total","wa.custom":"Hello Tati Candle! I'd like to ask about a custom / event order.",
+    "wa.hello":"Hello Tati Candle!",
+    "ticker":["Hand-poured in Amman","Bouquets that never wilt","Custom colors for your occasion","Wedding & event favors","Ramadan & Eid collection"]
+  },
+  ar: {
+    "brand.sub":"عمّان",
+    "nav.collection":"التشكيلة","nav.occasions":"المناسبات","nav.custom":"طلبات خاصة","nav.about":"قصتنا","nav.contact":"تواصل معنا",
+    "hero.eyebrow":"صُنع يدوياً في عمّان",
+    "hero.title":"باقات ورد<br><em>لا تذبل أبداً</em>.",
+    "hero.lead":"كل وردة وتوليب وفاوانيا منحوتة من الشمع يدوياً — نرتّبها في باقات وصناديق ورد وشموع، لتُهدى وتبقى وتُحَب.",
+    "hero.cta1":'تسوّقي التشكيلة <span class="arrow">→</span>',
+    "hero.cta2":"طلبات خاصة وللمناسبات",
+    "hero.tag":"باقة الورد المخملي · شمع يدوي",
+    "marks.t1":"صناعة يدوية 100%","marks.s1":"منحوتة وردةً وردة",
+    "marks.t2":"حسب الطلب","marks.s2":"طازجة لكل مناسبة",
+    "marks.t3":"جاهزة للإهداء","marks.s3":"مغلّفة ومعبأة بعناية",
+    "occ.eyebrow":"تسوّقي حسب المناسبة",
+    "occ.title":"للحظات التي <em>تستحق البقاء</em>.",
+    "occ.sub":"هدية من الورد تبقى جميلة بعد انتهاء المناسبة بزمن — للأعراس والمواسم المباركة وكل من تحبين.",
+    "occ.c1t":"أعراس ومناسبات","occ.c1p":"توزيعات تذكارية وقطع مميزة، بأي كمية تريدينها.",
+    "occ.c2t":"رمضان والعيد","occ.c2p":"شموع الهلال بخط ذهبي ولآلئ وورد مجفف.",
+    "occ.c3t":"هدايا وللمنزل","occ.c3p":"باقات وصناديق ورد لأعياد الميلاد والشكر وبلا أي سبب.",
+    "occ.go":'استكشفي <span class="arrow">→</span>',
+    "col.eyebrow":"التشكيلة",
+    "col.title":"منحوتة يدوياً، <em>وردةً وردة</em>.",
+    "col.sub":"اختاري القطعة وأضيفيها لطلبك، ونؤكد معك كل التفاصيل على واتساب — الألوان والتنسيقات قابلة للتخصيص دائماً.",
+    "col.all":"الكل","col.bouquets":"باقات","col.boxes":"صناديق ورد","col.candles":"شموع","col.occasions":"مناسبات وتوزيعات",
+    "col.add":"أضيفي للطلب","col.from":"ابتداءً من",
+    "cus.eyebrow":"طلبات خاصة وبالجملة",
+    "cus.title":"مناسبتك، <em>بألوانك</em>.",
+    "cus.p":"نصنع التوزيعات والتنسيقات على ذوقك — من باقة واحدة مميزة إلى مئات القطع لحفل زفاف. أخبرينا بالمناسبة والألوان والتاريخ.",
+    "cus.l1":"توزيعات أعراس وخطوبة، بأي كمية",
+    "cus.l2":"ألوان مخصصة تناسب ثيمتك أو دعوتك",
+    "cus.l3":"لمسات شخصية — خط عربي، تول، ورق ذهب",
+    "cus.l4":"اطلبي مبكراً: القطع اليدوية تحتاج وقتاً لتكون مثالية",
+    "cus.cta":'خططي طلبك على واتساب <span class="arrow">→</span>',
+    "ab.eyebrow":"قصتنا",
+    "ab.big":'بدأت «شموع تاتي» بفكرة واحدة: الباقة يجب أن <span>تعيش أطول من المناسبة</span> التي تحتفل بها.',
+    "ab.p1":"كل قطعة تُسكب وتُنحت وتُنسّق يدوياً في عمّان. كل بتلة تُشكّل على حدة، ثم تُجمع مع الجيبسوفيلا المجففة وتُغلّف كباقة من محل ورد — لكن هذه لا تحتاج ماءً أبداً.",
+    "ab.p2":"تابعي كواليس العمل على إنستغرام، وأرسلي لنا أي صورة أو ألوان تحبينها — على الأغلب نستطيع نحتها بالشمع.",
+    "ab.cta":"تابعينا @tati_candles",
+    "con.eyebrow":"تواصلي معنا",
+    "con.title":"لنصنع شيئاً <em>جميلاً</em>.",
+    "con.dt1":"مقرّنا","con.dd1":"عمّان، الأردن — التوصيل متوفر",
+    "con.dt2":"إنستغرام","con.dt3":"واتساب","con.dd3":"راسلينا للطلب",
+    "con.cardT":"جاهزة للطلب؟",
+    "con.cardP":"أضيفي القطع لطلبك من التشكيلة، أو راسلينا مباشرة — نرد بسرعة ونؤكد الألوان والتواريخ والتوصيل.",
+    "con.cardCta":'راسلينا على واتساب <span class="arrow">→</span>',
+    "con.or":"— أو —","con.cardCta2":"تصفّحي التشكيلة",
+    "foot.about":"ورد شمعي منحوت يدوياً، باقات وشموع — صنعت بحب في عمّان، الأردن.",
+    "foot.shop":"تسوّقي","foot.follow":"تابعينا","foot.addr":"عمّان · الأردن",
+    "cart.title":"طلبك","cart.total":"المجموع",
+    "cart.checkout":'أكملي الطلب على واتساب <span class="arrow">→</span>',
+    "cart.note":"نؤكد معك التوفر والتوصيل وطريقة الدفع في المحادثة.",
+    "cart.empty":"طلبك فارغ — أضيفي شيئاً جميلاً من التشكيلة.",
+    "cart.remove":"إزالة","cart.added":"أُضيفت إلى طلبك ✿",
+    "wa.greet":"مرحباً شموع تاتي! أرغب بطلب:",
+    "wa.total":"المجموع","wa.custom":"مرحباً شموع تاتي! أرغب بالاستفسار عن طلب خاص / لمناسبة.",
+    "wa.hello":"مرحباً شموع تاتي!",
+    "ticker":["صُنع يدوياً في عمّان","باقات لا تذبل أبداً","ألوان مخصصة لمناسبتك","توزيعات أعراس ومناسبات","تشكيلة رمضان والعيد"]
+  }
+};
+
+/* ---------- Catalog (prices in JOD — edit freely) ---------- */
+const IMG = n => `images/WhatsApp Image 2026-07-02 at ${n}.jpeg`;
+const PRODUCTS = [
+  {id:"velvet",   cat:"bouquets", price:35, img:IMG("4.50.02 PM (2)"),  en:["Velvet Rose Bouquet","Deep red wax roses with greenery and dried baby's breath, in a gold vase."], ar:["باقة الورد المخملي","ورد شمعي أحمر عميق مع أوراق خضراء وجيبسوفيلا مجففة، في مزهرية ذهبية."]},
+  {id:"dusty",    cat:"bouquets", price:30, img:IMG("4.50.42 PM"),      en:["Dusty Rose Bouquet","Dusty pink and cream roses wrapped like a fresh bouquet — no water needed."], ar:["باقة الورد الترابي","ورد وردي ترابي وكريمي مغلّف كباقة طازجة — دون حاجة للماء."]},
+  {id:"berry",    cat:"bouquets", price:32, img:IMG("4.50.02 PM (4)"),  en:["Berry Bloom Bouquet","Rich berry and mauve roses around a sculpted heart-rose centerpiece."], ar:["باقة التوت","ورد بدرجات التوت والموف حول وردة قلب منحوتة في المنتصف."]},
+  {id:"peony",    cat:"bouquets", price:32, img:IMG("4.50.02 PM (7)"),  en:["Peony Blush Bouquet","Cream roses circling a blush peony, threaded with fuchsia baby's breath."], ar:["باقة الفاوانيا","ورد كريمي يحيط بفاوانيا وردية، مع جيبسوفيلا فوشيا."]},
+  {id:"mini",     cat:"bouquets", price:15, img:IMG("4.50.02 PM (14)"), en:["Petite Wrapped Bouquet","A little bouquet in kraft wrap — the perfect small surprise."], ar:["الباقة الصغيرة","باقة صغيرة بتغليف كرافت — المفاجأة الصغيرة المثالية."]},
+  {id:"blushbox", cat:"boxes",    price:38, img:IMG("4.50.01 PM"),      en:["Blush Garden Box","Pink, fuchsia, and cream blooms in a blush hat box with a gold rim."], ar:["صندوق الحديقة الوردية","ورد وردي وفوشيا وكريمي في صندوق وردي بحافة ذهبية."]},
+  {id:"nudebox",  cat:"boxes",    price:34, img:IMG("4.50.02 PM (11)"), en:["Nude Tulip Box","Soft pink tulips and taupe roses — quiet, warm, and elegant."], ar:["صندوق التوليب النيود","توليب وردي ناعم وورد بلون التوب — هادئ ودافئ وأنيق."]},
+  {id:"creambox", cat:"boxes",    price:34, img:IMG("4.50.02 PM (12)"), en:["Ivory Tulip Box","Ivory tulips and roses with pink baby's breath in a gold-rimmed box."], ar:["صندوق التوليب العاجي","توليب وورد عاجي مع جيبسوفيلا وردية في صندوق بحافة ذهبية."]},
+  {id:"rustic",   cat:"boxes",    price:28, img:IMG("4.50.02 PM (9)"),  en:["Rustic Rose Box","Cherry, blush, and cream roses in a wooden box tied with burlap."], ar:["الصندوق الريفي","ورد كرزي ووردي وكريمي في صندوق خشبي مربوط بالخيش."]},
+  {id:"bowl",     cat:"candles",  price:22, img:IMG("4.50.02 PM (1)"),  en:["Crimson Rose Bowl","A glass bowl candle crowned with sculpted crimson roses and pearls."], ar:["شمعة الورد القرمزي","شمعة في وعاء زجاجي تكللها ورود قرمزية منحوتة ولآلئ."]},
+  {id:"tulipset", cat:"candles",  price:18, img:IMG("4.50.02 PM (13)"), en:["Tulip Candle Set","Individual tulip candles in rose and blush tones — mix your own dozen."], ar:["طقم شموع التوليب","شموع توليب مفردة بدرجات الوردي — نسّقي دستتك بنفسك."]},
+  {id:"mum",      cat:"candles",  price:12, img:IMG("4.50.42 PM (6)"),  en:["Chrysanthemum Candle","A coral chrysanthemum sculpted petal by petal."], ar:["شمعة الأقحوان","أقحوانة مرجانية منحوتة بتلةً بتلة."]},
+  {id:"palm",     cat:"candles",  price:14, img:IMG("4.50.42 PM (7)"),  en:["Palm Leaf Candle","A sculptural cream pillar shaped like a dried palm fan."], ar:["شمعة سعف النخيل","شمعة كريمية بتصميم نحتي على شكل سعفة مجففة."]},
+  {id:"cres-t",   cat:"occasions",price:26, img:IMG("4.50.02 PM (5)"),  en:["Ramadan Crescent — Teal","Crescent candle with teal blooms, pearls, and gold “Ramadan Mubarak” calligraphy."], ar:["هلال رمضان — فيروزي","شمعة هلال بورد فيروزي ولآلئ وخط ذهبي «رمضان مبارك»."]},
+  {id:"cres-f",   cat:"occasions",price:26, img:IMG("4.50.02 PM (6)"),  en:["Ramadan Crescent — Fuchsia","Crescent candle with fuchsia blooms, pearls, and gold calligraphy."], ar:["هلال رمضان — فوشيا","شمعة هلال بورد فوشيا ولآلئ وخط ذهبي."]},
+  {id:"favors",   cat:"occasions",price:3, from:true, img:IMG("4.50.42 PM (3)"), en:["Keepsake Favors","Hand-finished favors with gold trim and tulle — priced per piece, any quantity."], ar:["توزيعات تذكارية","توزيعات بلمسة يدوية مع حواف ذهبية وتول — السعر للقطعة، بأي كمية."]}
+];
+const CATS = ["all","bouquets","boxes","candles","occasions"];
+
+/* ---------- State ---------- */
+const store = {
+  lang: "en",
+  filter: "all",
+  cart: JSON.parse(localStorage.getItem("tati_cart") || "[]") // [{id, qty}]
+};
+
+/* ---------- Helpers ---------- */
+const $ = (s, el=document) => el.querySelector(s);
+const t = k => (T[store.lang][k] ?? k);
+const cur = () => CONFIG.CURRENCY[store.lang];
+const prod = id => PRODUCTS.find(p => p.id === id);
+const saveCart = () => localStorage.setItem("tati_cart", JSON.stringify(store.cart));
+const waUrl = msg => `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(msg)}`;
+
+/* ---------- Collection ---------- */
+function renderFilters(){
+  $("#filters").innerHTML = CATS.map(c =>
+    `<button class="filter ${store.filter===c?"active":""}" data-cat="${c}">${t("col."+c)}</button>`
+  ).join("");
+  document.querySelectorAll(".filter").forEach(b =>
+    b.addEventListener("click", () => { store.filter = b.dataset.cat; renderFilters(); renderGrid(); })
+  );
+}
+function renderGrid(){
+  const list = PRODUCTS.filter(p => store.filter === "all" || p.cat === store.filter);
+  $("#shopGrid").innerHTML = list.map(p => {
+    const c = p[store.lang];
+    return `<article class="card reveal">
+      <div class="card-img"><img src="${p.img}" alt="${p.en[0]}" loading="lazy"><span class="card-badge">${t("col."+p.cat)}</span></div>
+      <div class="card-body">
+        <h3>${c[0]}</h3>
+        <p class="desc">${c[1]}</p>
+        <div class="card-foot">
+          <span class="price">${p.from ? `<span class="from">${t("col.from")}</span> ` : ""}${p.price} ${cur()}</span>
+          <button class="add-btn" data-add="${p.id}">${t("col.add")}</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+  document.querySelectorAll("[data-add]").forEach(b =>
+    b.addEventListener("click", () => addToCart(b.dataset.add))
+  );
+  observeReveals();
+}
+
+/* ---------- Cart ---------- */
+function addToCart(id){
+  const item = store.cart.find(i => i.id === id);
+  if(item) item.qty++; else store.cart.push({id, qty:1});
+  saveCart(); renderCart(); toast(t("cart.added")); openDrawer();
+}
+function setQty(id, d){
+  const item = store.cart.find(i => i.id === id);
+  if(!item) return;
+  item.qty += d;
+  if(item.qty <= 0) store.cart = store.cart.filter(i => i.id !== id);
+  saveCart(); renderCart();
+}
+function removeItem(id){ store.cart = store.cart.filter(i => i.id !== id); saveCart(); renderCart(); }
+
+function renderCart(){
+  const box = $("#drawerItems");
+  const count = store.cart.reduce((s,i) => s+i.qty, 0);
+  const total = store.cart.reduce((s,i) => s + i.qty * prod(i.id).price, 0);
+  $("#cartCount").textContent = count;
+  $("#cartCount").classList.toggle("show", count > 0);
+  $("#cartTotal").textContent = `${total} ${cur()}`;
+  if(!store.cart.length){
+    box.innerHTML = `<p class="drawer-empty">${t("cart.empty")}</p>`;
+  } else {
+    box.innerHTML = store.cart.map(i => {
+      const p = prod(i.id), c = p[store.lang];
+      return `<div class="ditem">
+        <img src="${p.img}" alt="${p.en[0]}">
+        <div class="di-body">
+          <div class="di-name">${c[0]}</div>
+          <div class="di-price">${p.price} ${cur()}</div>
+          <div class="qty">
+            <button data-dec="${p.id}" aria-label="−">−</button><span>${i.qty}</span><button data-inc="${p.id}" aria-label="+">+</button>
+          </div>
+          <button class="di-remove" data-rm="${p.id}">${t("cart.remove")}</button>
+        </div>
+      </div>`;
+    }).join("");
+    box.querySelectorAll("[data-inc]").forEach(b => b.addEventListener("click", () => setQty(b.dataset.inc, 1)));
+    box.querySelectorAll("[data-dec]").forEach(b => b.addEventListener("click", () => setQty(b.dataset.dec, -1)));
+    box.querySelectorAll("[data-rm]").forEach(b => b.addEventListener("click", () => removeItem(b.dataset.rm)));
+  }
+  /* WhatsApp checkout message */
+  const lines = store.cart.map(i => {
+    const p = prod(i.id), c = p[store.lang];
+    return `• ${i.qty} × ${c[0]} — ${i.qty * p.price} ${cur()}`;
+  });
+  const msg = store.cart.length
+    ? `${t("wa.greet")}\n${lines.join("\n")}\n${t("wa.total")}: ${total} ${cur()}`
+    : t("wa.hello");
+  $("#checkoutWa").href = waUrl(msg);
+}
+
+/* ---------- Drawer ---------- */
+const drawer = $("#drawer"), veil = $("#drawerVeil");
+function openDrawer(){ drawer.classList.add("open"); veil.classList.add("open"); document.body.style.overflow = "hidden"; }
+function closeDrawer(){ drawer.classList.remove("open"); veil.classList.remove("open"); document.body.style.overflow = ""; }
+$("#cartBtn").addEventListener("click", openDrawer);
+$("#drawerClose").addEventListener("click", closeDrawer);
+veil.addEventListener("click", closeDrawer);
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeDrawer(); });
+
+/* ---------- Toast ---------- */
+let toastTimer;
+function toast(msg){
+  const el = $("#toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+/* ---------- Ticker ---------- */
+function renderTicker(){
+  const items = T[store.lang].ticker;
+  const seq = items.map(x => `${x} <span class="fl">✿</span>`).join(" ");
+  $("#tickerTrack").innerHTML = `<span>${seq}</span><span>${seq}</span>`;
+}
+
+/* ---------- Language ---------- */
+function applyLang(lang){
+  store.lang = lang;
+  const dict = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); if(dict[k] != null) el.innerHTML = dict[k]; });
+  $("#langLabel").textContent = lang === "en" ? "العربية" : "English";
+  document.title = lang === "ar" ? "شموع تاتي — ورد شمعي منحوت يدوياً · عمّان" : "Tati Candle — Hand-Sculpted Wax Flowers · Amman";
+  renderFilters(); renderGrid(); renderCart(); renderTicker();
+}
+$("#langToggle").addEventListener("click", () => applyLang(store.lang === "en" ? "ar" : "en"));
+
+/* ---------- Static links ---------- */
+function wireLinks(){
+  const ig = `https://instagram.com/${CONFIG.INSTAGRAM}`;
+  ["igLink","igLink2","igLink3"].forEach(id => { const el = document.getElementById(id); if(el) el.href = ig; });
+  $("#customWa").href = waUrl(T[store.lang]["wa.custom"]);
+  $("#contactWa").href = waUrl(T[store.lang]["wa.hello"]);
+  $("#waLinkText").href = waUrl(T[store.lang]["wa.hello"]);
+  $("#waLink3").href = waUrl(T[store.lang]["wa.hello"]);
+  $("#waFloat").href = waUrl(T[store.lang]["wa.hello"]);
+}
+
+/* Occasion cards pre-select a filter */
+document.querySelectorAll(".occ-card").forEach(card =>
+  card.addEventListener("click", () => {
+    store.filter = card.dataset.filter || "all";
+    renderFilters(); renderGrid();
+  })
+);
+
+/* ---------- Misc UI ---------- */
+$("#yr").textContent = new Date().getFullYear();
+const nav = $("#nav");
+addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 12));
+const toggle = $("#navToggle"), links = $("#navLinks");
+toggle.addEventListener("click", () => { const open = links.classList.toggle("open"); toggle.setAttribute("aria-expanded", open); toggle.textContent = open ? "×" : "≡"; });
+links.addEventListener("click", e => { if(e.target.tagName === "A"){ links.classList.remove("open"); toggle.textContent = "≡"; } });
+
+/* ---------- Reveal on scroll ---------- */
+let io;
+function observeReveals(){
+  if(!io) io = new IntersectionObserver(ents => ents.forEach(en => { if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }), {threshold:.1});
+  document.querySelectorAll(".reveal:not(.in)").forEach((el,i) => { el.style.transitionDelay = (Math.min(i%4,3)*70)+"ms"; io.observe(el); });
+}
+
+/* ---------- Init ---------- */
+applyLang("en");
+wireLinks();
+observeReveals();
+/* keep WA links in the right language after toggling */
+$("#langToggle").addEventListener("click", wireLinks);
+</script>
+</body>
+</html>
